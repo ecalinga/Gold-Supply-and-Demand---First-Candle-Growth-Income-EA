@@ -1,162 +1,106 @@
-# Gold SD First Candle Growth Income EA
+# Gold Supply & Demand – First Candle Growth Income EA
 
-Gold-only MT5 Expert Advisor for demo, backtesting, and forward testing. It combines Supply and Demand zones with a First Candle Rule session filter, using conservative defaults for a small demo account.
+## Status
+
+📚 Legacy Research Project
+
+---
 
 ## Purpose
 
-This EA is designed for XAUUSD / Gold testing. It prioritizes capital protection, controlled growth, and clear on-chart status before trade frequency.
+A MetaTrader Expert Advisor developed to explore the combination of Supply & Demand concepts with First Candle breakout strategies for automated trading research.
 
-It is not financial advice and should be tested on demo first.
+This project represents one of the earlier stages of my journey into algorithmic trading and software engineering. Many engineering lessons learned during this project later influenced the design of the ISSACHAR Research Platform.
 
-## Main File
+---
 
-Copy this file into your MT5 data folder:
+# Vision
 
-```text
-MQL5/Experts/Gold_SD_FirstCandle_GrowthIncome_EA.mq5
+Investigate whether combining Supply & Demand zones with structured First Candle confirmation can improve trade quality through systematic rule-based automation.
+
+---
+
+# Features
+
+- Supply & Demand zone identification
+- First Candle breakout detection
+- Automated trade execution
+- Configurable risk management
+- Stop Loss and Take Profit management
+- Trade filtering
+- Session controls
+
+---
+
+# Repository Structure
+
+```
+Gold-Supply-and-Demand---First-Candle-Growth-Income-EA/
+
+README.md
+
+Source/
+
+Documentation/
+
+Images/
+
+Examples/
 ```
 
-Then compile it in MetaEditor.
+---
 
-## Strategy Summary
+# Engineering Goals
 
-The EA looks for:
+The project explores:
 
-1. Valid H1 Supply or Demand zones.
-2. H1/H4 EMA trend alignment.
-3. London or New York First Candle direction.
-4. M5/M15 confirmation candle.
-5. Acceptable spread, volatility, session, cooldown, and drawdown conditions.
+- Algorithmic trading
+- Rule-based decision making
+- Risk management
+- Expert Advisor development
+- MQL software engineering
+- Strategy validation
 
-The First Candle Rule is a filter, not a standalone entry signal.
+---
 
-## Default Symbol
+# Technologies
 
-```text
-TradeSymbol = XAUUSD.a
-```
+- MetaTrader
+- MQL
+- Price Action
+- Supply & Demand
+- First Candle Strategy
 
-If your broker uses another Gold symbol, change it to:
+---
 
-```text
-XAUUSD
-```
+# Lessons Learned
 
-The EA rejects non-Gold symbols.
+This project contributed to experience in:
 
-## First Candle Defaults
+- Strategy development
+- Automated trade execution
+- Risk management
+- Software maintainability
+- Trading system architecture
 
-```text
-UseFirstCandleFilter = true
-FirstCandleTimeframe = PERIOD_M15
-UseLondonFirstCandle = true
-UseNewYorkFirstCandle = true
-AllowTradeOnlyInFirstCandleDirection = true
-SkipIfFirstCandleTooLarge = true
-SkipIfFirstCandleNeutral = true
-FirstCandleMinBodyPercent = 50.0
-FirstCandleMinRangeATR = 0.40
-FirstCandleMaxRangeATR = 1.80
-```
+Many of these lessons later influenced the development of the Python-based ISSACHAR Research Platform.
 
-If the first M15 candle of London or New York is bullish, the EA only allows demand-zone BUY setups. If it is bearish, the EA only allows supply-zone SELL setups. Neutral, very quiet, or oversized first candles block that session.
+---
 
-## Conservative Risk Defaults
+# Current Status
 
-```text
-StartingCapitalReference = 1000
-RiskPercentPerTrade = 0.50
-MaxRiskPercentPerTrade = 1.00
-MaxOpenTrades = 1
-MaxTradesPerDay = 2
-MaxConsecutiveLossesPerDay = 2
-DailyLossLimitPercent = 2.00
-WeeklyLossLimitPercent = 5.00
-MaxEquityDrawdownPercent = 10.00
-DailyProfitTargetPercent = 1.50
-WeeklyProfitTargetPercent = 5.00
-```
+This repository is maintained as a historical research and portfolio project.
 
-The EA never forces broker minimum lot if that would exceed the allowed risk.
+Future development efforts are focused on ISSACHAR.ai, which provides a modular Python architecture for market research, strategy validation, and analytics.
 
-## Session Defaults
+---
 
-The EA uses broker server time, not local computer time.
+# Disclaimer
 
-```text
-UseSessionFilter = true
-TradeStartHour = 7
-TradeEndHour = 22
-LondonStartHour = 7
-LondonEndHour = 16
-NewYorkStartHour = 13
-NewYorkEndHour = 22
-AvoidRollover = true
-AvoidRolloverStartHour = 23
-AvoidRolloverEndHour = 1
-```
+This repository is provided for software engineering, research, and educational purposes only. It does not constitute financial advice or investment recommendations.
 
-Adjust these hours according to your broker Market Watch time.
+---
 
-## Dashboard
+# License
 
-The chart dashboard shows:
-
-- EA ON/OFF state
-- Current action
-- First Candle status
-- Symbol and bias
-- Active supply and demand zones
-- Spread
-- Daily and weekly P/L
-- Drawdown
-- Trades today
-- Consecutive losses
-- Last setup
-- Last skip reason
-- Last trade management action
-
-## Logs
-
-When enabled, CSV logs are written under:
-
-```text
-MQL5/Files/Gold_SD_FirstCandle_GrowthIncome_EA/
-```
-
-Files:
-
-```text
-trade_log.csv
-zone_log.csv
-guardrail_log.csv
-```
-
-## Installation
-
-1. Open MT5.
-2. Go to `File > Open Data Folder`.
-3. Copy `MQL5/Experts/Gold_SD_FirstCandle_GrowthIncome_EA.mq5` into `MQL5/Experts`.
-4. Open MetaEditor.
-5. Compile the EA.
-6. Attach it to a Gold chart.
-7. Confirm the chart symbol matches `TradeSymbol`.
-8. Enable Algo Trading.
-9. Use a demo account first.
-
-## Testing Notes
-
-Good first checks:
-
-- Confirm the dashboard is visible.
-- Confirm the EA is not blocked by symbol mismatch.
-- Confirm broker server time matches your session inputs.
-- Watch the Experts tab for skipped-trade reasons.
-- Expect the EA to say "no" often. The filters are intentionally strict.
-
-## Current Version
-
-```text
-1.0.0
-```
-
+Provided for educational and portfolio purposes.
